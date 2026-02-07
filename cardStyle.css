@@ -1,0 +1,155 @@
+  /* --- RESET & BASE --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      /* Soft pastel gradient background */
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+    /* qrcode */
+    .qrcode {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+    /* --- BACKGROUND ANIMATION --- */
+    .bg-hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 24px;
+      color: rgba(255, 255, 255, 0.6);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* --- MAIN CARD --- */
+    .card-container {
+      position: relative;
+      z-index: 10;
+      width: 90%;
+      max-width: 450px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px); /* Frosted glass effect */
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 40px;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      padding: 50px 30px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(255, 105, 135, 0.2);
+      transform: translateY(20px);
+      animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes popIn {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* --- CONTENT STYLING --- */
+    .sticker {
+      font-size: 80px;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: bounce 2s infinite;
+      filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      color: #ff6b81;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .message {
+      font-size: 1.1rem;
+      color: #6d6d6d;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      background: rgba(255, 255, 255, 0.5);
+      padding: 20px;
+      border-radius: 20px;
+    }
+
+    .highlight-name {
+      color: #ff4757;
+      font-weight: 700;
+      font-size: 1.2em;
+    }
+
+    /* --- INTERACTIVE BUTTON --- */
+    .love-btn {
+      background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+      border: none;
+      padding: 15px 40px;
+      border-radius: 50px;
+      color: white;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 105, 135, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .love-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(255, 105, 135, 0.6);
+    }
+
+    .love-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* --- ANIMATIONS --- */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* --- CONFETTI (Created via JS) --- */
+    .confetti {
+      position: absolute;
+      font-size: 20px;
+      pointer-events: none;
+      z-index: 20;
+    }

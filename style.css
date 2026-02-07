@@ -1,0 +1,137 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Page */
+body {
+  font-family: "Playfair Display", serif;
+  color: white;
+}
+
+/* Background video */
+.bgVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100vw;
+  min-height: 100vh;
+  object-fit: cover;
+  z-index: -2;
+}
+
+/* Neutral overlay to balance pink tones */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 30, 0.55);
+  z-index: -1;
+}
+
+/* Header */
+.content h1 {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 2.4rem;
+  font-family: "Playfair Display", serif;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+
+/* Entrance animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Center section */
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40px;
+  gap: 25px;
+  animation: fadeUp 0.8s ease;
+}
+
+/* Quote */
+#quote {
+  font-family: "Dancing Script", cursive;
+  font-size: 26px;
+}
+
+/* Form container */
+.data {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.25);
+
+  padding: 30px;
+  border-radius: 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 320px;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+/* Label groups */
+#name,
+#betterHalfName {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Labels */
+label {
+  font-family: "Dancing Script", cursive;
+  font-size: 18px;
+}
+
+/* Inputs */
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-family: "Playfair Display", serif;
+}
+
+input:focus {
+  box-shadow: 0 0 0 2px #ff8fa3;
+}
+
+/* Button */
+#submit {
+  margin-top: 10px;
+  height: 42px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 20px;
+  font-family: "Dancing Script", cursive;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#submit:hover {
+  background: #e63956;
+  transform: translateY(-2px) scale(1.03);
+}
+
+#submit:active {
+  transform: scale(0.98);
+}

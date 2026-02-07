@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Cute Surprise</title>
+  <!-- Importing Cute & Round Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+   <link rel ="stylesheet" href ="cardStyle.css">
+  
+  
+</head>
+<body>
+
+  <!-- Background Hearts Container -->
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <!-- Main Card -->
+  <div class="card-container">
+    <div class="sticker">🧸</div> <!-- Cute Teddy Bear Emoji -->
+    <h1 id="greeting">Hi Love!</h1>
+    
+    <div class="message">
+      Dearest <span class="highlight-name" id="partnerName">Sweetheart</span>,<br><br>
+      Just wanted to send you a little note to say how much you mean to me. You make my world brighter and my heart lighter! 🌸✨<br><br>
+      Love always,<br>
+      <span class="highlight-name" id="userName">Me</span>
+    </div>
+
+    <button class="love-btn" id="loveBtn">Send Love 💖</button>
+      <button style ="margin-top:20px;" class ="love-btn" id ="link">send to partner .</button>
+  </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    // 1. Setup URL Parameters
+    const param = new URLSearchParams(window.location.search);
+    const gName = param.get("data") || "Your Secret Admirer";
+    const bName = param.get("partner") || "Cutie Pie";
+
+    document.getElementById('userName').textContent = gName;
+    document.getElementById('partnerName').textContent = bName;
+    document.getElementById('greeting').innerText = `Hi ${bName}!`;
+
+    // 2. Generate Background Hearts
+    const bgContainer = document.getElementById('bgHearts');
+    const heartSymbols = ['💖', '🌸', '✨', '☁️', '🩷'];
+
+    function createBgHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('bg-heart');
+      heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      
+      // Randomize position and animation
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 5 + 5) + 's'; // 5-10s duration
+      heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+      
+      bgContainer.appendChild(heart);
+
+      // Clean up after animation
+      setTimeout(() => {
+        heart.remove();
+      }, 10000);
+    }
+
+    // Create a new heart every 400ms
+    setInterval(createBgHeart, 400);
+
+
+    // 3. Button Click Interaction (Confetti Burst)
+    const btn = document.getElementById('loveBtn');
+
+    btn.addEventListener('click', (e) => {
+      // Change button text temporarily
+      const originalText = btn.innerText;
+      btn.innerText = "Sent! 🥰";
+      
+      // Create burst of confetti
+      for(let i=0; i<30; i++) {
+        createConfetti(btn);
+      }
+
+      setTimeout(() => {
+        btn.innerText = originalText;
+      }, 2000);
+    });
+
+    function createConfetti(element) {
+      const confetti = document.createElement('div');
+      confetti.classList.add('confetti');
+      confetti.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      
+      // Get button position
+      const rect = element.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+
+      confetti.style.left = x + 'px';
+      confetti.style.top = y + 'px';
+      
+      document.body.appendChild(confetti);
+
+      // Physics for the explosion
+      const angle = Math.random() * Math.PI * 2;
+      const velocity = Math.random() * 100 + 50;
+      const tx = Math.cos(angle) * velocity;
+      const ty = Math.sin(angle) * velocity - 100; // slightly upwards
+
+      // Animate
+      confetti.animate([
+        { transform: 'translate(0, 0) scale(0.5)', opacity: 1 },
+        { transform: `translate(${tx}px, ${ty}px) scale(1.2)`, opacity: 0 }
+      ], {
+        duration: 1000,
+        easing: 'cubic-bezier(0.25, 1, 0.5, 1)'
+      }).onfinish = () => confetti.remove();
+    }
+      const link =document.querySelector("#link");
+      link.addEventListener("click", (e)=>{
+        e.preventDefault();
+     navigator.clipboard.writeText(window.location.href);
+  alert("ready to be sent to your partner!");
+      })
+
+  </script>
+</body>
+</html>
